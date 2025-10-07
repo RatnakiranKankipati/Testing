@@ -5,10 +5,6 @@ import express, { type Request, Response, NextFunction } from "express";
 import session from "express-session";
 import connectPgSimple from "connect-pg-simple";
 import cors from "cors";
-import path from "path";
-import { fileURLToPath } from "url";
-
-
 import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
 
@@ -17,19 +13,6 @@ const app = express();
 // -------------------- Middleware -------------------- //
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
-
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-
-
-const frontendPath = path.join(__dirname, "../dist");
-app.use(express.static(frontendPath));
-
-// Handle all other routes to serve index.html
-app.get("*", (req, res) => {
-  res.sendFile(path.join(frontendPath, "index.html"));
-});
 
 // -------------------- CORS -------------------- //
 app.use(cors({
